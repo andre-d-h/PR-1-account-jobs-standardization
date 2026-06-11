@@ -1,0 +1,4 @@
+# Cloud Run Job env + infra manifest.
+
+configs:
+  - infra

@@ -1,0 +1,20 @@
+{
+  "name": "@castello/account-drawdown-daily-job",
+  "version": "0.1.0",
+  "exports": "./src/main.ts",
+  "imports": {
+    "@castello/otel": "../../packages/otel/mod.ts",
+    "@castello/safe-core": "../../packages/safe/mod.ts",
+    "@castello/safe-postgres": "../../packages/safe/postgres/mod.ts",
+    "@castello/safe-deno": "../../packages/safe/deno/mod.ts",
+    "@castello/utils": "../../packages/utils/mod.ts",
+    "@castello/portfolio-metrics": "../../packages/portfolio-metrics/primitives.ts",
+    "@castello/snaptrade": "../../services/backend/snaptrade/mod.ts",
+    "postgres": "npm:postgres@^3"
+  },
+  "tasks": {
+    "test": "deno test --import-map=src/__tests__/test-import-map.json --allow-env src/__tests__/compute_test.ts src/__tests__/flows_test.ts",
+    "start": "deno run --allow-net --allow-env src/main.ts",
+    "start:local": "deno run --env-file=../../.env.local --allow-net --allow-env --allow-read src/main.ts"
+  }
+}

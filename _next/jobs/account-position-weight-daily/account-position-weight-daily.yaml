@@ -1,0 +1,19 @@
+# Job-specific overrides for account-position-weight-daily (Substrate I2:
+# per-day per-name weight panel). Reads account_portfolio_value_daily.invested_usd
+# as the per-day weight denominator, so it MUST run AFTER portfolio-value-daily.
+JOB_NAME: "account-position-weight-daily"
+
+# Clock-ordered AFTER portfolio-value-daily (0 19 * * *): there is no Cloud
+# Scheduler "run-after" primitive, so the gap encodes the dependency. This job
+# reads the invested_usd denominator portfolio-value-daily writes; widen the gap
+# if the value job's budget grows.
+SCHEDULE: "0 20 * * *"
+TIME_ZONE: "America/New_York"
+SCHEDULE_DESCRIPTION: "Compute + upsert the trailing-365d per-day per-name weight panel (account_position_weight_daily) for every (user, account) pair."
+
+# N-names x M-days panel (larger than the daily-value job's 1 row/day), bounded
+# to the trailing 365-calendar-day window per pair. Size for the full window:
+# the 300s default is too short; 3600s is the Cloud Run ceiling.
+JOB_TIMEOUT: "3600s"
+# 2Gi (vs the daily-value job's 1Gi) for the wider per-name x per-day panel.
+MEMORY: "2Gi"

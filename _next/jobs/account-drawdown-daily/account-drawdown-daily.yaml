@@ -1,0 +1,17 @@
+# Job-specific overrides for account-drawdown-daily (SUBSTRATE I1: compute +
+# upsert the flow-stripped daily drawdown / rolling-vol series
+# account_drawdown_daily for every (user, account) pair).
+JOB_NAME: "account-drawdown-daily"
+
+# Runs DAILY at 20:00 America/New_York — AFTER portfolio-value-daily (19:00),
+# which writes the account_portfolio_value_daily series this job CONSUMES.
+# Ordering is by clock only (there is no Cloud Scheduler "run-after" primitive);
+# widen the gap if the portfolio-value-daily universe grows.
+SCHEDULE: "0 20 * * *"
+TIME_ZONE: "America/New_York"
+SCHEDULE_DESCRIPTION: "Compute + upsert the flow-stripped daily drawdown / rolling-vol series (account_drawdown_daily) for every (user, account) pair."
+
+# Walks each pair's full clean NAV history, so size for the full universe, not an
+# incremental delta. The 300s default is too short; 3600s is the Cloud Run ceiling.
+JOB_TIMEOUT: "3600s"
+MEMORY: "1Gi"
